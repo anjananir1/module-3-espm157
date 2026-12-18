@@ -6,3 +6,11 @@ data/
 .env
 *.egg-info/
 .ipynb_checkpoints/
+
+.kilo/
+federal_register_texts/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.env
+.venv/

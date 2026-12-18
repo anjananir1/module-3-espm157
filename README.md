@@ -1,75 +1,163 @@
-# 📜 Text as Data Module
+# Climate Change Recognition Under the Endangered Species Act
 
-<!-- EDIT with your badge link -->
-[![Notebook check](https://github.com/espm-157/text-template/actions/workflows/main.yml/badge.svg)](https://github.com/espm-157/text-template/actions/workflows/main.yml)
+[![Notebook check](https://github.com/anjananir1/module-3-espm157/actions/workflows/main.yml/badge.svg)](https://github.com/anjananir1/module-3-espm157/actions/workflows/main.yml)
 
-## Team Members
+### ESPM 157 – Module 3: Text as Data
 
-🦸 Anjana Niranjanan
+**Author:** Anjana Niranjanan  
+**University:** University of California, Berkeley  
+**Semester:** Fall 2026
 
-## 🎓 Learning Objectives
+## Project Overview
 
-📜 Treating text as data: from documents to paragraphs to tables  
-🔤 Regular expressions, and why a pattern that runs can still be wrong  
-🏷️ Classifiers that return probabilities, and checking them against your own labels  
-🧭 Embeddings and search by meaning, in DuckDB  
-💬 Retrieval-augmented generation, with every claim traced to a source  
-🧱 Structured extraction with schemas  
-🔍 Judging when a model is wrong, and which tool to reach for  
-🦉 Become familiar with how climate change enters U.S. endangered species law  
+This project explores how the recognition of climate change as a threat to species has changed within listing decisions under the Endangered Species Act between 1996 and 2025.
 
-## 📖 Content Overview
+Using documents published by the U.S. Fish and Wildlife Service and retrieved through the Federal Register API, I examine how frequently climate change is mentioned and whether it is explicitly identified as a threat to species being listed as endangered or threatened.
 
-[💻 Assignment template](esa.ipynb)  
-[💯 Assignment rubric](rubric.md)  
+## Research Question
 
-When the U.S. government lists a species under the Endangered Species Act, it publishes its
-reasoning in the Federal Register. [Delach et al. (2019)](https://doi.org/10.1038/s41558-019-0620-8)
-read the official documents for all 459 endangered animals by hand and found climate change named
-as a threat for 64% of them, but management actions planned for only 18%.
+How has the recognition of climate change as a threat to species changed in U.S. Fish and Wildlife Service listing rules between 1996 and 2025?
 
-In this module we read thirty years of final listing rules with code and ask whether, and how often,
-the government says climate change is a reason a species needs protection. We then compare our
-answer with Delach et al.'s published per-species data.
+## Data Sources
 
-The notebook gives the background, the data, and working connections to a language model, an
-embedding model, and a decision model. It does not give step-by-step instructions. Deciding what the
-question means in practice, guiding your coding agent, and judging when its tools are wrong is the
-work of this module.
+- [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1)
+- [U.S. Fish and Wildlife Service](https://www.fws.gov/)
+- [Endangered Species Act](https://www.fws.gov/law/endangered-species-act)
+- [Delach et al. (2019) Research Data](https://osf.io/download/76ytr/)
+- [Delach et al. (2019) Codebook](https://osf.io/download/4bm8u/)
 
-## What to hand in
+## Methodology
 
-- `esa.ipynb`, run from top to bottom.
-- `prompts/`: your conversations with your coding agent, exported as files.
-- An updated README.
+### 1. Data Collection
 
-## Data sources
+I retrieved candidate regulatory documents from the Federal Register API published between January 1, 1996, and December 31, 2025.
 
-- Federal Register API (no key needed) — <https://www.federalregister.gov/developers/documentation/api/v1>
-- Delach et al. 2019 data — <https://doi.org/10.17605/OSF.IO/R9UCA>
+To improve the completeness of my dataset and avoid duplicate documents, I retrieved documents one year at a time. This resulted in 947 unique candidate documents for further examination.
 
-## Models
+### 2. Document Filtering
 
-- `deepseek-v4-flash` (language model) and `qwen3-embedding` (embeddings), served by the
-  [National Research Platform](https://nrp.ai/documentation/userdocs/ai/llm-managed/)
-- [Laya](https://huggingface.co/convaiinnovations/laya), an open-weights decision model,
-  hosted for this course at <https://laya.carlboettiger.info>
+I developed a preliminary classification approach using document titles and abstracts before examining the full text of the documents.
 
-The notebook reads your `NRP_TOKEN` and `LAYA_API_KEY` from the environment. Never put
-these in the notebook or commit them.
+My analysis focuses on rules establishing new endangered or threatened species listings and excludes documents that only address delisting, reclassification, critical habitat designation, or procedural changes.
 
-## Setup
+### 3. Text Classification
 
-Environment setup, GitHub authentication, and language model configuration are covered on
-the [course website](https://espm-157.carlboettiger.info/).
+I developed regular expressions to identify climate-related terminology, threat-related language, and language indicating uncertainty or the absence of a threat.
 
-The first cell of `esa.ipynb` installs the packages listed in `requirements.txt`, which are not
-all in the DataHub image. Run it each time you start a new server. The
-[course website](https://espm-157.carlboettiger.info/python-packages) explains how it works.
+Documents are classified into three categories:
 
-GitHub Actions runs a lightweight check on every push (the notebook is valid, every code cell
-parses, and no credentials are committed). It does not run the notebook or call any model.
+- Climate change identified as a threat
+- Climate change mentioned but not identified as a threat
+- No climate change mentioned
 
-## Links
+### 4. Validation
 
-[🌐 Course Website](https://espm-157.carlboettiger.info/)
+The notebook includes a manual validation process that compares automated classifications with interpretations of the original regulatory documents.
+
+Supporting excerpts are preserved to make the classification process more transparent and to identify potential false positives and false negatives.
+
+### 5. Data Analysis and Visualization
+
+The study period is divided into three time periods:
+
+- 1996–2005
+- 2006–2015
+- 2016–2025
+
+The analysis compares the percentage of listing rules within each climate change classification category across these time periods.
+
+The notebook includes code for a stacked bar chart comparing the three time periods and a line graph examining annual changes in climate change recognition.
+
+## Key Findings
+
+- Retrieving documents one year at a time increased the number of unique candidate documents from 876 to 947.
+- Approximately 70.5% of candidate documents were initially classified as uncertain when examining only their titles and abstracts.
+- These preliminary findings demonstrated the importance of examining full-text documents rather than relying entirely on document metadata.
+
+Final climate change recognition statistics and trends will be added following completion of document classification and validation.
+
+## Limitations
+
+Regular expressions do not always capture the context in which climate change and threats are discussed. Additionally, terminology associated with climate change may have changed throughout the study period.
+
+This analysis also uses listing rules rather than individual species as its unit of analysis. A single listing rule may address multiple species, which limits direct comparisons with species-level research.
+
+The dataset is limited to rules published by the U.S. Fish and Wildlife Service and therefore does not represent every listing decision under the Endangered Species Act.
+
+## Tools and Technologies
+
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Matplotlib
+- Requests
+- Regular Expressions
+- Federal Register API
+- Visual Studio Code
+- Kilo Code
+- Git and GitHub
+
+## Repository Structure
+
+- `esa.ipynb` — Main research notebook containing the methodology, code, analysis, visualizations, and discussion.
+- `README.md` — Project overview, methodology, findings, and documentation.
+- `prompts.md` — Documentation of AI prompts and interactions used throughout the development, debugging, and analysis process.
+- `federal_register_texts/` — Local cache of retrieved Federal Register regulatory documents.
+- `.github/workflows/main.yml` — GitHub Actions notebook validation workflow.
+- `.gitignore` — Specifies local files and directories excluded from version control.
+
+## Reproducing the Analysis
+
+Clone the repository:
+
+    git clone https://github.com/anjananir1/module-3-espm157.git
+
+Navigate to the project directory:
+
+    cd module-3-espm157
+
+Install the required Python packages:
+
+    pip install pandas numpy matplotlib requests jupyter
+
+Launch Jupyter Notebook:
+
+    jupyter notebook
+
+Open `esa.ipynb` and execute the cells in order.
+
+The initial full-text download process may take a significant amount of time. Successfully downloaded documents are cached locally to reduce repeated API requests.
+
+Manual validation decisions must also be completed and preserved to reproduce the final analysis.
+
+## Development Process and Reflection
+
+Kilo Code was used to assist with code development, debugging, and notebook formatting. 
+
+One of the biggest challenges throughout this project was retrieving a complete set of documents from the Federal Register API. My initial approach returned duplicate documents, which led me to change my data collection process to retrieve documents one year at a time.
+
+I also encountered issues when downloading the full text because of the format in which the API returned the documents. Addressing these issues helped me better understand the importance of checking my outputs throughout the data collection process rather than immediately moving on to the analysis.
+
+I chose to use regular expressions because I wanted a more transparent and reproducible approach to classifying documents. This allows me to examine the specific terminology and supporting excerpts responsible for each classification and identify areas where my methodology could be improved.
+
+## Prompt Documentation
+
+The `prompts.md` file is intended to document the prompts and interactions used throughout the development of this project, including:
+
+- Research question and methodology development
+- Federal Register API data retrieval
+- Duplicate document identification and debugging
+- Full-text document retrieval
+- Regular expression development
+- Document classification and validation
+- Statistical analysis and visualization
+- Debugging and revisions to generated code
+
+This documentation provides additional transparency into the development process and the decisions made throughout the project.
+
+## Acknowledgments
+
+This project was developed independently by me, Anjana Niranjanan, for ESPM 157 at the University of California, Berkeley, using the course-provided Text as Data repository template.
+
+[Original Course Repository](https://github.com/espm-157/text-template)

@@ -5,8 +5,7 @@
 
 ## Team Members
 
-🦸
-🦹
+🦸 Anjana Niranjanan
 
 ## 🎓 Learning Objectives
 

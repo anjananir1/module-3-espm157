@@ -70,11 +70,30 @@ The notebook includes code for a stacked bar chart comparing the three time peri
 
 ## Key Findings
 
-- Retrieving documents one year at a time increased the number of unique candidate documents from 876 to 947.
-- Approximately 70.5% of candidate documents were initially classified as uncertain when examining only their titles and abstracts.
-- These preliminary findings demonstrated the importance of examining full-text documents rather than relying entirely on document metadata.
+I successfully retrieved all 947 candidate Federal Register documents and included 237 likely species listing rules in my preliminary climate change analysis.
 
-Final climate change recognition statistics and trends will be added following completion of document classification and validation.
+| Climate Change Classification | Number of Rules | Percentage |
+|---|---:|---:|
+| Identified as a potential threat | 117 | 49.37% |
+| Mentioned but not identified as a threat | 7 | 2.95% |
+| No climate-related terminology detected | 113 | 47.68% |
+| Total | 237 | 100% |
+
+### Changes in Climate Change Recognition Over Time
+
+| Time Period | Rules Analyzed | Potential Threat Recognition |
+|---|---:|---:|
+| 1996–2005 | 96 | 7.29% |
+| 2006–2015 | 88 | 73.86% |
+| 2016–2025 | 53 | 84.91% |
+
+![Climate Change Recognition by Period](climate_recognition_by_period.png)
+
+![Annual Climate Change Recognition](annual_climate_recognition.png)
+
+My preliminary findings suggest that climate change has become increasingly prominent in species listing decisions under the Endangered Species Act. The percentage of listing rules classified as identifying climate change as a potential threat increased by approximately 77.62 percentage points between the first and most recent time periods.
+
+These results are preliminary since 285 eligibility decisions remain unresolved and the automated climate classifications have only been partially validated. No rules from 2025 were included in the analysis subset.
 
 ## Limitations
 
@@ -83,6 +102,10 @@ Regular expressions do not always capture the context in which climate change an
 This analysis also uses listing rules rather than individual species as its unit of analysis. A single listing rule may address multiple species, which limits direct comparisons with species-level research.
 
 The dataset is limited to rules published by the U.S. Fish and Wildlife Service and therefore does not represent every listing decision under the Endangered Species Act.
+
+Of the 947 candidate documents, 285 had unresolved eligibility decisions and were not included in the preliminary analysis. This may introduce selection bias.
+
+The preliminary climate classification review found agreement in three of the four excerpts evaluated. This sample is too small to establish the overall accuracy of the classification method.
 
 ## Tools and Technologies
 
@@ -102,10 +125,15 @@ The dataset is limited to rules published by the U.S. Fish and Wildlife Service 
 
 - `esa.ipynb` — Main research notebook containing the methodology, code, analysis, visualizations, and discussion.
 - `README.md` — Project overview, methodology, findings, and documentation.
-- `prompts.md` — Documentation of AI prompts and interactions used throughout the development, debugging, and analysis process.
-- `federal_register_texts/` — Local cache of retrieved Federal Register regulatory documents.
+- `DISCLOSURE.md` — Documentation of AI-assisted development.
+- `prompts/kilo-conversation.json` — Exported Kilo Code conversation history.
+- `eligibility_review.csv` — Document eligibility classifications and review decisions.
+- `climate_recognition_by_period.png` — Stacked bar chart comparing climate change recognition across three time periods.
+- `annual_climate_recognition.png` — Annual climate change recognition line graph.
+- `requirements.txt` — Required Python dependencies.
+- `federal_register_texts/` — Locally generated document cache, excluded from version control.
 - `.github/workflows/main.yml` — GitHub Actions notebook validation workflow.
-- `.gitignore` — Specifies local files and directories excluded from version control.
+- `.gitignore` — Files and directories excluded from version control.
 
 ## Reproducing the Analysis
 
